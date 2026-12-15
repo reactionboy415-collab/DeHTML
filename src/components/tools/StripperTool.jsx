@@ -27,6 +27,7 @@ const StripperTool = ({ input, setInput, output, setOutput }) => {
         return;
       }
       if (node.nodeType !== Node.ELEMENT_NODE && node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+      if (node.nodeName === 'SCRIPT' || node.nodeName === 'STYLE') return;
       if (node.nodeName === 'BR') {
         append('\n', inWhitespaceSensitive);
         return;
