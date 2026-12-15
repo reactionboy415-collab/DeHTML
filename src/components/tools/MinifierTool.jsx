@@ -150,7 +150,7 @@ export default function MinifierTool() {
     <div className={styles.container}>
       <div className={styles.actions} style={{ justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', gap: '1rem' }}>
-          {['html', 'css', 'js'].map(t => <button key={t} onClick={() => setType(t)} aria-label={`${t.toUpperCase()} minification mode`} className={type === t ? styles.btnPrimary : styles.btnSecondary}>{t.toUpperCase()}</button>)}
+          {['html', 'css', 'js'].map(t => <button key={t} onClick={() => { if (t !== type) { setType(t); setOutput(''); } }} aria-label={`${t.toUpperCase()} minification mode`} className={type === t ? styles.btnPrimary : styles.btnSecondary}>{t.toUpperCase()}</button>)}
         </div>
         <div style={{ display: 'flex', gap: '0.5rem' }}>
           <button onClick={handleClear} className={styles.btnOutline}>Clear</button>
