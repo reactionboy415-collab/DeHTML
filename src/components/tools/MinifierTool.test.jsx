@@ -48,6 +48,22 @@ describe('MinifierTool', () => {
     expect(screen.getByPlaceholderText('Minified output will appear here...')).toHaveValue('<div><span> hi </span></div>')
   })
 
+  it('preserves leading and trailing whitespace in HTML', () => {
+    renderTool()
+    const input = '  <span> hi </span>  '
+    fireEvent.change(screen.getByPlaceholderText('Paste your HTML here...'), { target: { value: input } })
+    fireEvent.click(screen.getByRole('button', { name: 'Minify Code' }))
+    expect(screen.getByPlaceholderText('Minified output will appear here...')).toHaveValue('  <span> hi </span>  ')
+  })
+
+  it('preserves whitespace in plain text fragments', () => {
+    renderTool()
+    const input = '   just some text   '
+    fireEvent.change(screen.getByPlaceholderText('Paste your HTML here...'), { target: { value: input } })
+    fireEvent.click(screen.getByRole('button', { name: 'Minify Code' }))
+    expect(screen.getByPlaceholderText('Minified output will appear here...')).toHaveValue('   just some text   ')
+  })
+
   it('preserves meaningful whitespace inside pre, code, and textarea elements', () => {
     renderTool()
     const input = '<div>  <pre>\n  <code><span>a</span>   <span>b</span></code>\n</pre>  <textarea>\n  hello\n</textarea>  <pre><span>unclosed</span>   <div>kept</div>  </div>'
