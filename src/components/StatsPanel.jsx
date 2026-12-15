@@ -5,7 +5,7 @@ import styles from './StatsPanel.module.css';
 
 const StatsPanel = ({ text }) => {
   const { addToast } = useToast();
-  if (!text) return null;
+  if (typeof text !== 'string') return null;
   const { characters, words, lines } = getTextStatistics(text);
 
   const copySummary = async () => {
