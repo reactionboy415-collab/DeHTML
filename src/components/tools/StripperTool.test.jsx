@@ -35,6 +35,7 @@ describe('StripperTool', () => {
     ['whitespace-only protected content', '<pre>  \n\n  </pre>', '  \n\n  '],
     ['ordinary block spacing', '<p>  One </p>\n  <div>Two<br>  Three</div>', 'One\nTwo\nThree'],
     ['empty protected content', '<p>One</p><pre></pre><p>Two</p>', 'One\nTwo'],
+    ['script and style exclusion', '<p>Visible</p><script>alert(1)</script><style>body{}</style><p>More</p>', 'Visible\nMore'],
   ])('extracts exact plain text for %s', (_, markup, expected) => {
     render(<TestWrapper initialInput={markup} />)
     fireEvent.click(screen.getByRole('button', { name: 'Strip HTML Tags' }))
