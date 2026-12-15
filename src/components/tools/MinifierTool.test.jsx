@@ -153,4 +153,30 @@ describe('MinifierTool', () => {
     expect(screen.getByPlaceholderText('Paste your HTML here...')).toHaveValue('')
     expect(screen.getByPlaceholderText('Minified output will appear here...')).toHaveValue('')
   })
+
+  it('invalidates output when the minification mode changes', () => {
+    renderTool()
+    const input = '<div>  <span>  </span>  </div>'
+    fireEvent.change(screen.getByLabelText('Original HTML Code'), { target: { value: input } })
+    fireEvent.click(screen.getByRole('button', { name: 'Minify Code' }))
+    expect(screen.getByLabelText('Minified Result')).not.toHaveValue('')
+
+    // HTML -> CSS
+    fireEvent.click(screen.getByRole('button', { name: 'CSS minification mode' }))
+    expect(screen.getByLabelText('Minified Result')).toHaveValue('')
+    expect(screen.getByLabelText('Original CSS Code')).toHaveValue(input)
+
+    // Minify as CSS then switch to JS
+    fireEvent.click(screen.getByRole('button', { name: 'Minify Code' }))
+    expect(screen.getByLabelText('Minified Result')).not.toHaveValue('')
+    fireEvent.click(screen.getByRole('button', { name: 'JS minification mode' }))
+    expect(screen.getByLabelText('Minified Result')).toHaveValue('')
+    expect(screen.getByLabelText('Original JS Code')).toHaveValue(input)
+
+    // JS -> HTML
+    fireEvent.click(screen.getByRole('button', { name: 'Minify Code' }))
+    expect(screen.getByLabelText('Minified Result')).not.toHaveValue('')
+    fireEvent.click(screen.getByRole('button', { name: 'HTML minification mode' }))
+    expect(screen.getByLabelText('Minified Result')).toHaveValue('')
+  })
 })
