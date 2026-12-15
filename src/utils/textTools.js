@@ -143,5 +143,5 @@ export function minifyHtmlSafely(input) {
     const after = tokens[next] || '';
     if (!before.startsWith('<') || !after.startsWith('<')) return true;
     return !BLOCK_ELEMENTS.has(tagName(before)) && !BLOCK_ELEMENTS.has(tagName(after));
-  }).join('').trim();
+  }).join('');
 }
