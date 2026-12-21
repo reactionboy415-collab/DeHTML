@@ -29,6 +29,17 @@ describe('EncoderTool', () => {
   })
 
   it.each([
+    ['<strong>Hello &amp; welcome</strong>', 'Hello & welcome'],
+    ['&amp;lt;strong&amp;gt;', '&lt;strong&gt;'],
+  ])('decodes parsed text from %s without decoding twice', (input, expected) => {
+    renderTool()
+    fireEvent.click(screen.getByRole('button', { name: 'Decode HTML Entities' }))
+    fireEvent.change(screen.getByLabelText('Input Text:'), { target: { value: input } })
+    fireEvent.click(screen.getByRole('button', { name: 'Decode', exact: true }))
+    expect(screen.getByLabelText('Output Text:')).toHaveValue(expected)
+  })
+
+  it.each([
     ['Encode', 'Decode', '&lt;p&gt;Hello&lt;/p&gt;'],
     ['Decode', 'Encode', '&lt;p&gt;Hello&lt;/p&gt;'],
   ])('invalidates %s output when switching to %s', (from, to, input) => {
@@ -114,6 +125,22 @@ describe('EncoderTool', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Copy' }))
       await waitFor(() => expect(navigator.clipboard.writeText).toHaveBeenCalledWith(input))
     })
+  })
+
+  it('invalidates output when the input text changes', () => {
+    renderTool()
+    const inputArea = screen.getByLabelText('Input Text:')
+    const outputArea = screen.getByLabelText('Output Text:')
+
+    fireEvent.change(inputArea, { target: { value: 'initial' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Encode', exact: true }))
+    expect(outputArea).toHaveValue('initial')
+
+    fireEvent.change(inputArea, { target: { value: 'changed' } })
+    expect(outputArea).toHaveValue('')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Encode', exact: true }))
+    expect(outputArea).toHaveValue('changed')
   })
 
   it('handles empty input, copy and reset', async () => {
